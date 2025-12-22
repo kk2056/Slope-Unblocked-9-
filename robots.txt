@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://slope2025.online/sitemap.xml
