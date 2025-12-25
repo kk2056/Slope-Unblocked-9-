@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, Link, useNavigate, useParams } from 'react-router-dom';
 
 // Game Data Definition
@@ -82,8 +82,7 @@ const Header = () => {
   );
 };
 
-// Fix: Added optional key to GameCard props type to allow it to be passed during mapping and resolve TS error
-const GameCard = ({ game }: { game: Game; key?: string | number }) => (
+const GameCard = ({ game }: { game: Game }) => (
   <Link 
     to={`/game/${game.id}`}
     className="group relative bg-gray-800 border border-gray-700 hover:border-green-500 transition-all overflow-hidden flex flex-col h-full"
@@ -148,7 +147,7 @@ const GamePlayer = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-black flex flex-col">
+    <div className="min-h-screen bg-black flex flex-col">
       <div className="bg-gray-900 border-b border-gray-800 p-2 flex items-center justify-between">
         <button 
           onClick={() => navigate('/')}
@@ -165,25 +164,61 @@ const GamePlayer = () => {
         </div>
       </div>
       
-      <div className="flex-grow bg-black relative">
+      <div className="bg-black relative">
         <iframe 
           src={game.url}
           title={game.title}
+          className="w-full h-[70vh] md:h-[80vh] border-none"
           allowFullScreen
           loading="lazy"
         />
       </div>
 
-      <div className="bg-gray-900 p-4 border-t border-gray-800">
+      <div className="bg-gray-900 p-4 border-y border-gray-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-gray-400 text-xs">
             <span className="font-bold text-green-500 mr-2">CONTROLS:</span>
             A / LEFT: STEER LEFT | D / RIGHT: STEER RIGHT
           </div>
           <div className="flex gap-6">
-             <span className="text-[10px] text-gray-600">SERVER: US-EAST-PROXY</span>
-             <span className="text-[10px] text-gray-600">STABILITY: 100%</span>
+             <span className="text-[10px] text-gray-600 uppercase">Server: Optimized 2025</span>
+             <span className="text-[10px] text-green-600">STABILITY: 100%</span>
           </div>
+        </div>
+      </div>
+
+      {/* New Content Section for SEO and User Guide */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="strategy mt-8 text-gray-300 p-4 bg-gray-800 rounded-lg">
+          Minimalist art, maximum challenge. Slope Unblocked 2025 tests your pure reaction speed. Control a ball rolling down a neon-style 3D city at breakneck speeds, avoiding red obstacles and the abyss. As time passes, the ball gets faster, and the track becomes more twisted and unpredictable. It is the classic definition of an "easy to learn, hard to master" game.
+          <br /><br />
+          Survival Rule: Don't look at the ball; look ahead of it. By focusing on the horizon, you can anticipate upcoming obstacles. Staying in the middle is generally safe, but be ready to ride the walls to avoid moving barriers. Powered by the Y8 engine, the 3D effects run silky smooth in 2025 browsers. Challenge your friends to see who can survive the longest run!
+        </div>
+
+        <div className="other-games mt-8 bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700">
+          <h3 className="text-xl font-bold text-white mb-4 border-b border-gray-600 pb-2">More Unblocked Games 2025</h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 list-none">
+              <li className="mb-2"><a href="https://snakegame.cfd" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Snake Game Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://playzero2025.sbs" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Zero Lag Games Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://freegames2025.sbs" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Free Games Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://nodownload2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play No Download Games Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://unblocked2025.cfd" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Unblocked Games 2025 (Main)</a></li>
+              <li className="mb-2"><a href="https://unblocked2025.sbs" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Best Unblocked Games 2025</a></li>
+              <li className="mb-2"><a href="https://promax.it.com" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play ProMax Games Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://retrobowl2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Retro Bowl Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://1v1lol2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play 1v1.LOL Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://drift2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Drift Hunters Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://slope2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Slope Game Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://gd2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Geometry Dash Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://motox3m2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Moto X3M Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://surfers2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Subway Surfers Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://run32025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Run 3 Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://fireboy2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Fireboy & Watergirl Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://paperio2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Paper.io Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://driftbest2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Drift Hunters MAX Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://gd-full2025.site" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Geometry Dash Full Unblocked 2025</a></li>
+              <li className="mb-2"><a href="https://subway2025.online" className="text-blue-400 hover:text-blue-300 transition-colors duration-200">Play Subway Surfers World Unblocked 2025</a></li>
+          </ul>
         </div>
       </div>
     </div>
